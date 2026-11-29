@@ -3,10 +3,10 @@ const Images = {
   hero: "/images/hero.jpg",
   mission: "/images/mission.jpg",
   team: "/images/team.jpg",
-  // One photo per Strings.team.members entry, same order (443 × 536 portrait).
+  // One photo per Strings.team.members entry, same order (607 × 735 portrait).
   teamMembers: [
-    "/images/team/anzeer-t-k.jpg",
-    "/images/team/reshma-t-r.jpg",
+    "/images/team/anseer.png",
+    "/images/team/reshma.png",
   ],
   ctaLaptop: "/images/cta-laptop.jpg",
 
