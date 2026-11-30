@@ -53,36 +53,21 @@ function Backdrop() {
   );
 }
 
-// Full-bleed portrait card: the photo fills the card at its own 443 × 536 ratio (nothing cropped),
-// with a brand-maroon fade at the bottom carrying the name and role.
+// The portrait artwork already carries the name, role, backdrop and rounded corners, so the card
+// shows it as-is at its own 607 × 735 ratio — nothing cropped, nothing drawn over it.
 function MemberCard({ index, className = "" }: { index: number; className?: string }) {
   const member = Strings.team.members[index];
   return (
     <article
-      className={`relative aspect-[443/536] overflow-hidden rounded-[20px] bg-[#140406] shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)] ring-1 ring-white/15 ${className}`}
+      className={`relative aspect-[607/735] overflow-hidden rounded-[20px] shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)] ${className}`}
     >
       <Image
         src={Images.teamMembers[index]}
         alt={`${member.name}, ${member.role}`}
         fill
         sizes="(min-width: 1024px) 420px, (min-width: 640px) 48vw, 74vw"
-        className="object-cover object-top"
+        className="object-contain"
       />
-      <span
-        aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(201,31,50,0.10)_0%,transparent_30%,transparent_48%,rgba(60,6,12,0.6)_70%,rgba(26,3,6,0.96)_100%)]"
-      />
-      {/* Thin glassy highlight along the top edge */}
-      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/30" />
-      <div className="absolute inset-x-0 bottom-0 px-[clamp(18px,1.8vw,28px)] pb-[clamp(18px,1.8vw,28px)] text-left">
-        <span aria-hidden className="block h-[3px] w-[32px] rounded-full bg-primary" />
-        <h3 className="mt-[clamp(10px,1vw,14px)] font-display text-[clamp(28px,2.6vw,42px)] leading-[0.95] tracking-[0.01em] text-white uppercase">
-          {member.name}
-        </h3>
-        <p className="mt-[8px] text-[13px] leading-[18px] font-medium tracking-[0.08em] text-white/75 uppercase lg:text-[14px]">
-          {member.role}
-        </p>
-      </div>
     </article>
   );
 }

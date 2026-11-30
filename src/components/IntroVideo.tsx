@@ -2,19 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 import Videos from "@/utils/Videos";
-import { markIntroDone, markIntroPlaying } from "@/utils/introState";
+import { hasIntroPlayed, markIntroDone, markIntroPlayed, markIntroPlaying } from "@/utils/introState";
 
 const INTRO_MS = 4000;
 const FADE_MS = 600;
 
-// Full-screen logo intro shown on every load/refresh, then fades out to the page.
+// Full-screen logo intro shown once per load/refresh, then fades out to the page.
 // The overlay is server-rendered, so `.intro-failsafe` (globals.css) fades it out on its own
 // if the page's JS is slow or fails — it can never leave the visitor on a blank white screen.
 export default function IntroVideo() {
-  const [phase, setPhase] = useState<"playing" | "fading" | "done">("playing");
+  const [phase, setPhase] = useState<"playing" | "fading" | "done">(() =>
+    hasIntroPlayed() ? "done" : "playing",
+  );
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    // Back on the home page after visiting another route (fresh client render, or the page Next
+    // kept hidden in <Activity> re-running its effects): the intro already played, so don't lock
+    // scrolling again — that left the hero unscrollable for seconds with no intro on screen.
+    if (hasIntroPlayed()) {
+      markIntroDone();
+      return;
+    }
+
     markIntroPlaying();
     const root = document.documentElement;
     root.style.overflow = "hidden";
@@ -37,7 +47,7 @@ export default function IntroVideo() {
 
   useEffect(() => {
     if (phase !== "fading") return;
-    markIntroDone();
+    markIntroPlayed();
     document.documentElement.style.overflow = "";
     const timer = setTimeout(() => setPhase("done"), FADE_MS);
     return () => clearTimeout(timer);
